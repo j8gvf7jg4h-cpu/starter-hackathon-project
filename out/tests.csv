@@ -1,0 +1,8 @@
+test,status,runs,failures,flips,failure_rate,failure_lower_bound,median_seconds,quarantine
+demo.test_sample_suite::test_retry_budget_flips,flaky,12,3,6,0.25,0.0889,0.0,yes
+demo.test_sample_suite::test_cart_total_is_the_sum_of_lines,stable,12,0,0,0.0,0.0,0.0,
+demo.test_sample_suite::test_export_started_breaking_on_run_six,newly failing,12,7,1,0.5833,0.3195,0.0,
+demo.test_sample_suite::test_login_round_trips,stable,12,0,0,0.0,0.0,0.0,
+demo.test_sample_suite::test_optional_network_probe_is_skipped_some_runs,stable,8,0,0,0.0,0.0,0.0,
+demo.test_sample_suite::test_report_cache_got_slower_on_run_seven,stable,12,0,0,0.0,0.0,0.055,
+demo.test_sample_suite::test_timezone_offset_is_applied,stable,12,0,0,0.0,0.0,0.0,

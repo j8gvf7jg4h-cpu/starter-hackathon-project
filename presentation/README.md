@@ -1,76 +1,73 @@
-# 🎤 Presentation & Pitch Guide
+# Flakehound — eight slides
 
-> **Goal:** a clean 8-slide deck and a confident 3-minute pitch.
-> Judges decide fast — your first 30 seconds matter more than your last feature.
+The starter's presentation guide asks for eight slides and a spoken walk-through.
+This is the deck in outline: one claim per slide, and the number that backs it.
 
----
+## 1. Title
+**Flakehound** — the memory your pipeline does not have.
+Park Hae Yong · 305 CodeFest, Session B.
 
-## 🧱 The 8-Slide Structure
+## 2. The problem
+Two questions, asked weekly, answered by re-running a build:
+- "Is this failure real?"
+- "Was this always this slow?"
+The data exists in every run. It is deleted after every run.
 
-Copy this structure into Google Slides or Canva and fill it in.
+## 3. What it reads
+JUnit XML — the one format pytest, Jest, JUnit and gotestsum all write.
+Twelve runs ship with the project. No agents, no account, no database.
 
-| # | Slide | What goes on it | Time |
-|---|-------|-----------------|------|
-| 1 | Title | Project name, one-line tagline, team name | 10s |
-| 2 | Problem | Who has the problem + why it matters (1 stat or story helps) | 30s |
-| 3 | Solution | What you built, in plain words — no tech jargon yet | 30s |
-| 4 | Demo | Switch to live demo or embedded video | 60s |
-| 5 | How it works | Simple architecture/stack diagram | 20s |
-| 6 | Impact | Who benefits, what changes for them | 15s |
-| 7 | What's next | 2–3 future steps (shows the idea has legs) | 10s |
-| 8 | Team + Thanks | Names, roles, contact / repo QR code | 5s |
+## 4. What it says
+Four verdicts per test: stable, flaky, broken, newly failing — plus "recovered".
+The classification is by **transitions**, not by failure rate.
+*The demo history contains both a flake and a break, and they look identical to a
+failure-rate table.*
 
-**Total: ~3 minutes.** Practice once with a timer — everyone runs long the first time.
+## 5. Why transitions
+| Sequence | Failure rate | What it is |
+|---|---|---|
+| fail fail fail pass pass pass | 50% | fixed |
+| pass fail pass fail pass fail | 50% | a coin |
+Same number, opposite action. Only the sequence separates them.
 
----
+## 6. How sure it is
+Wilson 95% lower bound on every rate: 1 failure in 5 runs is 1%–70%, not 20%.
+Quarantine needs four observations and two transitions; below that the tool says
+"we do not know yet" rather than moving a test out of the gate.
 
-## 🗣 What to SAY (speaking guide)
+## 7. What it costs
+Flips per run × suite duration × pipeline volume. On the shipped history: 0.5
+transitions per run, ~0.1 runner-minutes a week at 200 runs — stated with its
+assumption (a flip costs a whole-suite re-run, because that is what a gate does).
 
-**Slide 2 — Problem.** Open with the user, not the tech:
-> "Every student knows this: it's 1 AM, you have 80 pages of notes, and no time to make study materials."
-
-**Slide 3 — Solution.** One sentence formula:
-> "[Product] helps [who] do [what] by [how]."
-
-**Slide 4 — Demo.** Narrate what you click: "I upload my notes… and in 5 seconds we get flashcards." Silence during a demo kills energy.
-
-**Slide 6 — Impact.** Numbers beat adjectives: "turns 2 hours of prep into 5 minutes."
-
----
-
-## 🎨 Design Rules (the boring stuff that wins points)
-
-- **Max ~20 words per slide.** Slides support you; they are not the script.
-- One idea per slide. If a slide needs two ideas, make two slides.
-- Big font (24pt+), high contrast, consistent colors.
-- Screenshots > text. Show the product everywhere you can.
-- Spell-check the title slide. (Seriously.)
-
----
-
-## 🧯 Demo Insurance
-
-Live demos break. Protect yourself:
-
-1. Record a backup screen capture of the happy path BEFORE presenting.
-2. Have the app already open and logged in — never start from a cold login screen.
-3. If Wi-Fi dies, narrate over the backup video like nothing happened.
+## 8. What is next
+- Keep the history for you (GitHub App), so retention is not a decision.
+- Name the cause: correlate transitions with dependency bumps and shared fixtures.
+- Ratchet: refuse a pull request that adds a flaky test.
 
 ---
 
-## ❓ Q&A Prep
+## Spoken version (about three minutes for the whole deck)
 
-Judges usually ask one of these — decide your answers as a team:
+> "Slide four is the whole idea. Failure rate is the wrong metric, and I built it
+> first: my initial version ranked by failure rate and told the team to quarantine
+> the one test in the history that was carrying a real message — a test that passed
+> five times and has failed every run since. Transitions fixed it. The demo history
+> now contains that case on purpose, so the mistake cannot come back quietly."
 
-- "What was the hardest technical part?"
-- "How is this different from [existing product]?"
-- "Who would pay for this / who's the user?"
-- "What would you build next?"
+## Questions to expect
 
----
+**"Why not just use the existing flaky-test services?"**
+> "They need an account and an agent and a schema. This needs a folder. For a team
+> that has never had the data, the adoption problem is the whole problem."
 
-## 🛠 Tools
+**"What if the suite is slow and the history is short?"**
+> "Then the tool says less. The quarantine needs four observations, the regression
+> needs seven runs, and the rate always prints its lower bound. A short history
+> produces 'we do not know yet', which is the correct output."
 
-- **Google Slides** — https://docs.google.com/presentation/ (easiest to share)
-- **Canva pitch templates** — https://www.canva.com/presentations/templates/pitch-deck/
-- Set sharing to **"anyone with the link can view"** before submitting!
+**"Does it handle retries?"**
+> "It sees one outcome per run, which is what the JUnit file records. If your runner
+> retries internally and only reports the last attempt, the file already hides the
+> flake — that is a runner configuration, and the README's pipeline example sets
+> `--junitxml` without retries for exactly that reason."

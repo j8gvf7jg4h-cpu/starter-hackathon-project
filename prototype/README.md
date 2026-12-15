@@ -1,119 +1,104 @@
-# ⚙️ Prototype Setup Guide
+# ⚙️ Running Flakehound
 
-> **Goal:** anyone — a judge, a mentor, a teammate — can clone your project and run it in under 5 minutes.
-> Replace the placeholders below with YOUR project's real steps, then delete anything that doesn't apply.
+> Everything here runs from the repository root with one dependency and no
+> network access. A judge should be able to reach the report in under two
+> minutes.
 
 ---
 
 ## 📋 Prerequisites
 
-Tell people exactly what they need installed before starting:
-
 | Tool | Version | Check with | Install |
 |------|---------|-----------|---------|
-| Node.js | 18+ | `node -v` | https://nodejs.org |
-| Python | 3.10+ | `python --version` | https://python.org |
+| Python | 3.10+ (3.12 used here) | `python --version` | https://python.org |
+| pytest | 7+ | installed by the step below | `pip install -r requirements.txt` |
 | Git | any | `git -v` | https://git-scm.com |
 
-*(Keep only the rows your project actually needs.)*
+No account, API key, database, service or `.env` file is needed. There is no
+build step and nothing is compiled.
 
 ---
 
 ## 1️⃣ Clone the repository
 
 ```bash
-git clone <repository-link>
-cd <project-folder>
+git clone https://github.com/<your-account>/<your-fork>.git
+cd <your-fork>
 ```
 
-## 2️⃣ Install dependencies
-
-**Node projects:**
+## 2️⃣ Install the one dependency
 
 ```bash
-npm install
+python -m pip install -r requirements.txt     # pytest
 ```
 
-**Python projects:**
+## 3️⃣ Run it on the shipped history
 
 ```bash
-pip install -r requirements.txt
+python -m flakehound.cli analyse --runs data/ci_runs --out out
 ```
 
-## 3️⃣ Configure environment variables
-
-If your project uses API keys, NEVER commit them. Instead:
-
-1. Create a file named `.env.example` listing the keys WITHOUT values:
+Expected output (this is the actual output of the shipped history):
 
 ```
-OPENAI_API_KEY=
-DATABASE_URL=
+12 runs · 7 tests · 1 flaky · 0 broken · 1 newly failing · 1 quarantined · 1 slower
+  failing     demo.test_sample_suite::test_export_started_breaking_on_run_six  since run 6 (7/12)
+  quarantine  demo.test_sample_suite::test_retry_budget_flips  (3/12 failed, 6 flips)
+  slower      demo.test_sample_suite::test_report_cache_got_slower_on_run_seven  20 → 90 ms (4.50x)
+  cost        0.1 runner-minutes a week at 200 runs
+wrote out/report.md, out/report.html, out/analysis.json, out/tests.csv, out/quarantine.txt
 ```
 
-2. Tell users to copy it and fill in their own values:
+If the numbers differ, the XML in `data/ci_runs/` was modified — regenerate the
+history by actually running the demo suite twelve times:
 
 ```bash
-cp .env.example .env
+python -m flakehound.cli collect --out data/ci_runs --runs 12
 ```
 
-3. Add `.env` to your `.gitignore`.
-
-## 4️⃣ Run the project
-
-**Node:**
+## 4️⃣ Check the tool itself
 
 ```bash
-npm run dev
+python -m pytest -q          # 58 passed
 ```
 
-**Python:**
+`pytest.ini` keeps this run from collecting `demo/`, which fails on purpose.
 
-```bash
-python main.py
-```
+## 5️⃣ Read the result
 
-Then open: http://localhost:3000 *(replace with your port)*
-
-## 5️⃣ Try it out
-
-Give a 30-second test path so people see the magic immediately:
-
-1. Open the app
-2. Upload the sample file in `/examples` *(include one!)*
-3. Click "Generate"
-4. See the output
+| File | What it is for |
+|---|---|
+| `out/report.md` | the judgement, in the order to act on it |
+| `out/report.html` | the same table for a wall or a pull request |
+| `out/analysis.json` | the numbers, for a bot or a dashboard |
+| `out/tests.csv` | the rows, for a spreadsheet |
+| `out/quarantine.txt` | `--deselect` lines, ready for the next gate |
 
 ---
 
-## 🌐 Can't run it locally? Provide a fallback
+## 🧯 Troubleshooting
 
-Judges may not have time to install things. Always include at least ONE of:
+| Symptom | Cause | Fix |
+|---|---|---|
+| `pytest` reports failures in `demo/` | run from inside `demo/`, or `pytest.ini` was not copied | run from the repository root; `pytest.ini` must be at the root |
+| `ModuleNotFoundError: flakehound` | run outside the repository root | `cd` to the root, or `python -m flakehound.cli` from there |
+| `JUnitReportError` naming a file | a file in `--runs` is not a JUnit XML report | point `--runs` at the directory pytest writes with `--junitxml` |
+| Runs come out in the wrong order | files are read in sorted filename order, which *is* the run order | zero-pad the numbers: `run_001.xml`, `run_002.xml` … `run_012.xml` (a bare `run_1.xml` sorts after `run_012.xml`) |
 
-- **Live deployment** — Vercel / Render / Google Cloud link
-- **Screenshots or GIF** — put them in this folder and embed them here
-- **The demo video** — link to it
+## 🔁 Running it on a real pipeline
 
----
-
-## 🆘 Troubleshooting
-
-Add the 2–3 errors your own team hit, e.g.:
-
-- **`command not found: npm`** → Node isn't installed (see Prerequisites)
-- **Port already in use** → stop other apps or change the port in config
-- **Missing API key error** → you skipped step 3 (.env setup)
-
----
-
-## 🧠 Implementation Notes (optional but impressive)
-
-Briefly explain how the pieces fit — judges love a simple architecture story:
-
-```
-[ Frontend (React) ] → [ API (Node/Express) ] → [ OpenAI API ]
-                                ↓
-                        [ Database (Firestore) ]
+```yaml
+- name: test
+  run: pytest -q --junitxml=artifacts/run_${{ github.run_number }}.xml
+- uses: actions/upload-artifact@v4
+  with: {name: junit, path: artifacts/}
 ```
 
-One or two sentences per box is plenty.
+Keep the last twelve XML files, then:
+
+```bash
+python -m flakehound.cli analyse --runs artifacts --out out --per-week 400
+```
+
+`out/quarantine.txt` goes into the next gate as `--deselect` arguments, and
+`out/analysis.json` is what a bot comments on a pull request with.

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="1" tests="7" time="0.122" timestamp="2026-12-15T06:10:58.702705+09:00" hostname="workspace"><testcase classname="demo.test_sample_suite" name="test_login_round_trips" time="0.000" /><testcase classname="demo.test_sample_suite" name="test_cart_total_is_the_sum_of_lines" time="0.000" /><testcase classname="demo.test_sample_suite" name="test_timezone_offset_is_applied" time="0.000" /><testcase classname="demo.test_sample_suite" name="test_retry_budget_flips" time="0.000"><failure message="assert (10 % 4) != 2">def test_retry_budget_flips():
+        """The flaky one: fails on every fourth run, for no reason in the code."""
+&gt;       assert RUN % 4 != 2
+E       assert (10 % 4) != 2
+
+demo/test_sample_suite.py:30: AssertionError</failure></testcase><testcase classname="demo.test_sample_suite" name="test_export_started_breaking_on_run_six" time="0.000"><failure message="assert 10 &lt; 6">def test_export_started_breaking_on_run_six():
+        """Not flaky - broken. It passed five times and has failed ever since."""
+&gt;       assert RUN &lt; 6
+E       assert 10 &lt; 6
+
+demo/test_sample_suite.py:35: AssertionError</failure></testcase><testcase classname="demo.test_sample_suite" name="test_report_cache_got_slower_on_run_seven" time="0.090" /><testcase classname="demo.test_sample_suite" name="test_optional_network_probe_is_skipped_some_runs" time="0.000"><skipped type="pytest.skip" message="no network in this runner">/workspace/work/contest/submissions_batch11/04_305_codefest_dec2026/demo/test_sample_suite.py:48: no network in this runner</skipped></testcase></testsuite></testsuites>

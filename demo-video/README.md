@@ -1,75 +1,32 @@
-# 🎬 Demo Video Guide
+# Flakehound — two-and-a-half minute demo
 
-> **Goal:** a 2-minute video that makes someone who has never seen your project say "oh, that's cool."
-> Record it BEFORE the deadline hour — rendering and uploading always takes longer than you think.
+The starter guide asks for a 2–3 minute video with a timestamped script. Record at
+1600×1000, terminal at 18 pt. Total 2:26.
 
----
+Every number on screen is produced by the command shown. Nothing is a mock.
 
-## 🎯 The Script (copy, fill, read aloud)
+| Time | Screen | What to say |
+|---|---|---|
+| 0:00–0:14 | Terminal, `data/ci_runs/` listed — twelve XML files | "Twelve runs of the same test suite. Every CI pipeline writes these files, and every CI pipeline then deletes them. Which means every team argues about the same two questions with no evidence at all." |
+| 0:14–0:32 | Run `python -m flakehound.cli analyse --runs data/ci_runs --out out`; four verdicts print | "Which failures are real, and was this always this slow. Twelve runs, seven tests, four things to say about them." |
+| 0:32–0:56 | `out/report.md`, the flaky table | "One test is flaky: it fails every fourth run, three of twelve, six transitions, and a ninety-five percent lower bound on its failure rate of nine percent. That bound is why the report does not say 'twenty-five percent' — five runs with one failure is not a statement about anything." |
+| 0:56–1:20 | The "Failing now, and not flaky" section | "And here is the important row. This test passed five times and has failed every run since the sixth. One transition, so it is a break, not a flake. A tool that ranked by failure rate would have told you to quarantine it — which throws away the only real message in the history." |
+| 1:20–1:40 | The regression table | "This one got four and a half times slower on run seven: twenty milliseconds to ninety, against a robust z of thirty-five. And the test that doubled from two milliseconds to four is not in this table, because it does not matter." |
+| 1:40–1:56 | The cost paragraph, then `out/quarantine.txt` | "What the lying costs: half a transition per run, times the suite, times two hundred runs a week. And here is the quarantine as the pipeline wants it — deselect lines, in pytest's own syntax." |
+| 1:56–2:12 | `flakehound/flaky.py`, the status table in the README | "The whole method is four lines: transitions, not failure rate. No transitions and no failures is stable; no transitions and all failures is broken; two or more transitions is flaky; exactly one, ending in failure, is a break." |
+| 2:12–2:26 | `python -m pytest -q` → `58 passed` | "Fifty-eight tests for the tool, including the two mistakes this project made: ranking by failure rate, and counting skips as evidence." |
 
-Total target: **90–120 seconds.**
+## Closing line
 
-| Section | Time | What to say / show |
-|---------|------|--------------------|
-| Hook + intro | 0:00–0:10 | "Hi, we're Team ___ and this is ___ — [one-line pitch]." |
-| Problem | 0:10–0:25 | The pain point, in user terms. One stat or example. |
-| Solution | 0:25–0:45 | What your product does, while showing the home screen. |
-| Live demo | 0:45–1:30 | The happy path: input → action → result. Narrate every click. |
-| Closing | 1:30–1:45 | Impact + what's next + "Thanks for watching!" |
+"A pipeline that forgets every run keeps making the team re-run it. This costs one
+folder of XML and one command."
 
-**Script-writing tips**
+## If something breaks on camera
 
-- Write it word-for-word, then read it out loud twice — cut anything you stumble on.
-- Show the product by 0:30 at the latest. Nobody rewatches a slow intro.
-- Narrate actions: "I upload my notes… and in 5 seconds we get flashcards."
-
----
-
-## 🎙 Recording
-
-**Tools (all free):**
-
-- **Loom** — easiest, records screen + face bubble, instant link
-- **OBS Studio** — most control, no watermark
-- **Zoom** — start a meeting alone, share screen, record
-- **Screen Studio** (macOS) — prettiest result
-
-**Before you hit record:**
-
-- [ ] Close notifications (Do Not Disturb ON)
-- [ ] Hide bookmarks bar + extra tabs
-- [ ] App pre-loaded with good sample data (no empty states, no lorem ipsum)
-- [ ] Quiet room, mic close to mouth
-- [ ] Do one 15-second test recording and listen to it
-
-**While recording:**
-
-- Move the cursor slowly and deliberately
-- If you mess up, pause 3 seconds and redo the sentence — easy to cut later
-- Energy matters: smile while talking, it's audible
-
----
-
-## ✂️ Editing & Export
-
-- Trim dead air at start/end (CapCut, iMovie, Clipchamp — all free)
-- **Resolution:** 1080p · **Format:** MP4 · **Length:** under 2 minutes
-- Check the audio on the final export — most common fail is silent video
-
----
-
-## ⬆️ Uploading
-
-1. Upload to **YouTube** → visibility **Unlisted** (NOT Private — judges can't open private links)
-2. Watch your own link in an incognito window to confirm it plays
-3. Paste the link in your Devpost submission and in the main README
-
----
-
-## ✅ Final check
-
-- [ ] Under 2 minutes
-- [ ] Audio is clear
-- [ ] Product visible by 0:30
-- [ ] Link works in incognito
-- [ ] Linked on Devpost + README
+- The analysis is deterministic for a given history; the numbers above match
+  `data/ci_runs/` exactly.
+- `demo/` fails on purpose. If you run `pytest` from the root you will see 58 passed,
+  because `pytest.ini` keeps the demo suite out of the project's own run — show that
+  file if a judge asks why the demo tests are "broken".
+- To regenerate the history live (takes about five seconds):
+  `python -m flakehound.cli collect --out data/ci_runs --runs 12`.

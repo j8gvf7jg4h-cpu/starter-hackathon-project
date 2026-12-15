@@ -1,0 +1,220 @@
+{
+  "runs": [
+    {
+      "label": "run 001",
+      "source": "data/ci_runs/run_001.xml",
+      "cases": 7,
+      "failures": 0,
+      "seconds": 0.02
+    },
+    {
+      "label": "run 002",
+      "source": "data/ci_runs/run_002.xml",
+      "cases": 7,
+      "failures": 1,
+      "seconds": 0.02
+    },
+    {
+      "label": "run 003",
+      "source": "data/ci_runs/run_003.xml",
+      "cases": 7,
+      "failures": 0,
+      "seconds": 0.02
+    },
+    {
+      "label": "run 004",
+      "source": "data/ci_runs/run_004.xml",
+      "cases": 7,
+      "failures": 0,
+      "seconds": 0.02
+    },
+    {
+      "label": "run 005",
+      "source": "data/ci_runs/run_005.xml",
+      "cases": 7,
+      "failures": 0,
+      "seconds": 0.02
+    },
+    {
+      "label": "run 006",
+      "source": "data/ci_runs/run_006.xml",
+      "cases": 7,
+      "failures": 2,
+      "seconds": 0.02
+    },
+    {
+      "label": "run 007",
+      "source": "data/ci_runs/run_007.xml",
+      "cases": 7,
+      "failures": 1,
+      "seconds": 0.09
+    },
+    {
+      "label": "run 008",
+      "source": "data/ci_runs/run_008.xml",
+      "cases": 7,
+      "failures": 1,
+      "seconds": 0.09
+    },
+    {
+      "label": "run 009",
+      "source": "data/ci_runs/run_009.xml",
+      "cases": 7,
+      "failures": 1,
+      "seconds": 0.09
+    },
+    {
+      "label": "run 010",
+      "source": "data/ci_runs/run_010.xml",
+      "cases": 7,
+      "failures": 2,
+      "seconds": 0.09
+    },
+    {
+      "label": "run 011",
+      "source": "data/ci_runs/run_011.xml",
+      "cases": 7,
+      "failures": 1,
+      "seconds": 0.09
+    },
+    {
+      "label": "run 012",
+      "source": "data/ci_runs/run_012.xml",
+      "cases": 7,
+      "failures": 1,
+      "seconds": 0.09
+    }
+  ],
+  "tests": 7,
+  "summary": {
+    "stable": 5,
+    "flaky": 1,
+    "broken": 0,
+    "newly_failing": 1,
+    "regressions": 1,
+    "quarantined": 1
+  },
+  "cost": {
+    "flips_observed": 6.0,
+    "suite_seconds": 0.06,
+    "flips_per_run": 0.5,
+    "wasted_minutes_per_week": 0.09
+  },
+  "verdicts": [
+    {
+      "key": "demo.test_sample_suite::test_retry_budget_flips",
+      "status": "flaky",
+      "runs": 12,
+      "failures": 3,
+      "flips": 6,
+      "failure_rate": 0.25,
+      "failure_lower_bound": 0.089,
+      "median_seconds": 0.0,
+      "flake_score": 0.317,
+      "quarantine": true,
+      "last": "pass",
+      "message": "assert (10 % 4) != 2",
+      "first_failure_run": 2
+    },
+    {
+      "key": "demo.test_sample_suite::test_cart_total_is_the_sum_of_lines",
+      "status": "stable",
+      "runs": 12,
+      "failures": 0,
+      "flips": 0,
+      "failure_rate": 0.0,
+      "failure_lower_bound": 0.0,
+      "median_seconds": 0.0,
+      "flake_score": 0.0,
+      "quarantine": false,
+      "last": "pass",
+      "message": "",
+      "first_failure_run": null
+    },
+    {
+      "key": "demo.test_sample_suite::test_export_started_breaking_on_run_six",
+      "status": "newly failing",
+      "runs": 12,
+      "failures": 7,
+      "flips": 1,
+      "failure_rate": 0.583,
+      "failure_lower_bound": 0.32,
+      "median_seconds": 0.0,
+      "flake_score": 0.0,
+      "quarantine": false,
+      "last": "fail",
+      "message": "assert 12 < 6",
+      "first_failure_run": 6
+    },
+    {
+      "key": "demo.test_sample_suite::test_login_round_trips",
+      "status": "stable",
+      "runs": 12,
+      "failures": 0,
+      "flips": 0,
+      "failure_rate": 0.0,
+      "failure_lower_bound": 0.0,
+      "median_seconds": 0.0,
+      "flake_score": 0.0,
+      "quarantine": false,
+      "last": "pass",
+      "message": "",
+      "first_failure_run": null
+    },
+    {
+      "key": "demo.test_sample_suite::test_optional_network_probe_is_skipped_some_runs",
+      "status": "stable",
+      "runs": 8,
+      "failures": 0,
+      "flips": 0,
+      "failure_rate": 0.0,
+      "failure_lower_bound": 0.0,
+      "median_seconds": 0.0,
+      "flake_score": 0.0,
+      "quarantine": false,
+      "last": "pass",
+      "message": "",
+      "first_failure_run": null
+    },
+    {
+      "key": "demo.test_sample_suite::test_report_cache_got_slower_on_run_seven",
+      "status": "stable",
+      "runs": 12,
+      "failures": 0,
+      "flips": 0,
+      "failure_rate": 0.0,
+      "failure_lower_bound": 0.0,
+      "median_seconds": 0.055,
+      "flake_score": 0.0,
+      "quarantine": false,
+      "last": "pass",
+      "message": "",
+      "first_failure_run": null
+    },
+    {
+      "key": "demo.test_sample_suite::test_timezone_offset_is_applied",
+      "status": "stable",
+      "runs": 12,
+      "failures": 0,
+      "flips": 0,
+      "failure_rate": 0.0,
+      "failure_lower_bound": 0.0,
+      "median_seconds": 0.0,
+      "flake_score": 0.0,
+      "quarantine": false,
+      "last": "pass",
+      "message": "",
+      "first_failure_run": null
+    }
+  ],
+  "regressions": [
+    {
+      "key": "demo.test_sample_suite::test_report_cache_got_slower_on_run_seven",
+      "baseline_seconds": 0.02,
+      "recent_seconds": 0.09,
+      "ratio": 4.5,
+      "delta_seconds": 0.07,
+      "z_score": 35.0
+    }
+  ]
+}

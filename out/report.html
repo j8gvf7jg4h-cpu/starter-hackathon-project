@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Flakehound</title>
+<style>
+ body{margin:0;background:#f6f4ef;color:#141a21;font:15px/1.55 -apple-system,"Segoe UI",system-ui,sans-serif}
+ .wrap{max-width:1000px;margin:0 auto;padding:32px 22px 70px}
+ h1{font-size:28px;margin:0 0 4px} p.lede{color:#6b6257;margin:0 0 20px}
+ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ddd6c9;border-radius:8px;overflow:hidden}
+ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #eee7da;font-size:14px}
+ th{background:#efe9dc;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;color:#6b6257}
+ td.num{text-align:right;font-variant-numeric:tabular-nums}
+ h2{font-size:15px;text-transform:uppercase;letter-spacing:0.07em;color:#6b6257;margin:28px 0 8px}
+ code{font-size:12.5px;background:#efe9dc;padding:1px 5px;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>Flakehound</h1>
+<p class="lede">12 runs · 7 tests · 1 flaky ·
+0 broken · 1 quarantined ·
+1 slower · about 0.1 runner-minutes a week
+spent re-running tests that were lying</p>
+<h2>Every test</h2>
+<table><tr><th>Test</th><th>Status</th><th class="num">Runs</th><th class="num">Fails</th>
+<th class="num">Flips</th><th class="num">Rate</th><th class="num">Median</th><th>Quarantine</th></tr>
+<tr><td><code>demo.test_sample_suite::test_retry_budget_flips</code></td><td style='color:#b45309;font-weight:600'>flaky</td><td class='num'>12</td><td class='num'>3</td><td class='num'>6</td><td class='num'>25%</td><td class='num'>0 ms</td><td>yes</td></tr><tr><td><code>demo.test_sample_suite::test_cart_total_is_the_sum_of_lines</code></td><td style='color:#0f766e;font-weight:600'>stable</td><td class='num'>12</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>0 ms</td><td></td></tr><tr><td><code>demo.test_sample_suite::test_export_started_breaking_on_run_six</code></td><td style='color:#b45309;font-weight:600'>newly failing</td><td class='num'>12</td><td class='num'>7</td><td class='num'>1</td><td class='num'>58%</td><td class='num'>0 ms</td><td></td></tr><tr><td><code>demo.test_sample_suite::test_login_round_trips</code></td><td style='color:#0f766e;font-weight:600'>stable</td><td class='num'>12</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>0 ms</td><td></td></tr><tr><td><code>demo.test_sample_suite::test_optional_network_probe_is_skipped_some_runs</code></td><td style='color:#0f766e;font-weight:600'>stable</td><td class='num'>8</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>0 ms</td><td></td></tr><tr><td><code>demo.test_sample_suite::test_report_cache_got_slower_on_run_seven</code></td><td style='color:#0f766e;font-weight:600'>stable</td><td class='num'>12</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>55 ms</td><td></td></tr><tr><td><code>demo.test_sample_suite::test_timezone_offset_is_applied</code></td><td style='color:#0f766e;font-weight:600'>stable</td><td class='num'>12</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>0 ms</td><td></td></tr>
+</table>
+<h2>Slower than it used to be</h2>
+<table><tr><th>Test</th><th class="num">Was</th><th class="num">Now</th><th class="num">Ratio</th></tr>
+<tr><td><code>demo.test_sample_suite::test_report_cache_got_slower_on_run_seven</code></td><td class='num'>20 ms</td><td class='num'>90 ms</td><td class='num'>4.50x</td></tr>
+</table>
+</div></body></html>
