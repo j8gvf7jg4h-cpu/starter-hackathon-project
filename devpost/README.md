@@ -150,8 +150,8 @@ is a break, not a flake: quarantine it and you lose the signal you built it for.
 
 ## Try it out
 
-- Public repository (fork of the starter): `[ ]`
-- Demo video (2–3 minutes): `[ ]`
+- Public repository (fork of the starter): https://github.com/j8gvf7jg4h-cpu/starter-hackathon-project
+- Demo video (2–3 minutes): https://youtu.be/Nap07mOibDw
 
 ```bash
 python -m pip install -r requirements.txt
